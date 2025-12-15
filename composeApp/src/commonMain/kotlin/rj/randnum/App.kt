@@ -22,8 +22,8 @@ import randnum.composeapp.generated.resources.Res
 @Composable
 @Preview
 fun App() {
+    var random = 0
     MaterialTheme {
-        var random = 0
         var showContent by remember { mutableStateOf(false) }
         Column(
             modifier = Modifier
@@ -33,8 +33,9 @@ fun App() {
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Button(onClick = {
+                showContent = false
+                random = (1 until 49).random()
                 showContent = true
-                random = Random.nextInt(0,48)
             }) {
                 Text("获取随机数(0-48)")
             }
@@ -44,7 +45,7 @@ fun App() {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     //Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text(modifier = Modifier.fillMaxSize(),text="随机结果: $random")
+                    Text(modifier = Modifier.fillMaxSize(),text="$random")
                 }
             }
         }
