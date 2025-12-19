@@ -1,4 +1,4 @@
-package rj.randnum
+﻿package rj.randnum
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
@@ -13,18 +13,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.sp
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.ui.tooling.preview.Preview
 import kotlin.random.Random
 import randnum.composeapp.generated.resources.Res
-//import randnum.composeapp.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
 fun App() {
-    var random = 0
     MaterialTheme {
         var showContent by remember { mutableStateOf(false) }
+        var text by remember { mutableStateOf("") }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
@@ -32,21 +32,20 @@ fun App() {
                 .fillMaxSize(),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            Button(onClick = {
-                showContent = false
-                random = (1 until 49).random()
-                showContent = true
-            }) {
-                Text("获取随机数(0-48)")
-            }
             AnimatedVisibility(showContent) {
                 Column(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     //Image(painterResource(Res.drawable.compose_multiplatform), null)
-                    Text(modifier = Modifier.fillMaxSize(),text="$random")
+                    Text(text, fontSize = 200.sp)
                 }
+            }
+            Button(modifier = Modifier.align(Alignment.CenterHorizontally), onClick = {
+                text = (1 until 49).random().toString()
+                showContent = true
+            }) {
+                Text("获取随机学号(0-48)")
             }
         }
     }

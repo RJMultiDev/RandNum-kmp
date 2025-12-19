@@ -1,4 +1,4 @@
-import org.jetbrains.compose.desktop.application.dsl.TargetFormat
+﻿import org.jetbrains.compose.desktop.application.dsl.TargetFormat
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
@@ -16,7 +16,7 @@ kotlin {
             jvmTarget.set(JvmTarget.JVM_11)
         }
     }
-    
+     
     jvm()
     
     js {
@@ -92,8 +92,15 @@ compose.desktop {
 
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
-            packageName = "rj.randnum"
-            packageVersion = "1.0.0"
+            packageName = "RandNum"
+            packageVersion = "1.1.0"
+            description = "随机学号"
+            copyright = "© 2025-2026 RJ. All rights reserved."
+            vendor = "RJ"
+            windows {
+                shortcut = true
+                //iconFile.set(project.file("icons/icon.ico"))
+            }
         }
     }
 }
