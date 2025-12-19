@@ -93,13 +93,13 @@ compose.desktop {
         nativeDistributions {
             targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             packageName = "RandNum"
-            packageVersion = "1.1.1"
+            packageVersion = "1.1.2"
             description = "随机学号"
             copyright = "© 2025-2026 RJ Studio. All rights reserved."
             vendor = "RJ"
             windows {
                 shortcut = true
-                //iconFile.set(project.file("icons/icon.ico"))
+                iconFile.set(project.file("desktop.ico"))
             }
         }
     }
