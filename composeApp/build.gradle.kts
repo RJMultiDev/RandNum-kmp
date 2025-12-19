@@ -91,11 +91,11 @@ compose.desktop {
         mainClass = "rj.randnum.MainKt"
 
         nativeDistributions {
-            targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
+            targetFormats(TargetFormat.Exe, TargetFormat.Msi)
             packageName = "RandNum"
-            packageVersion = "1.1.0"
+            packageVersion = "1.1.1"
             description = "随机学号"
-            copyright = "© 2025-2026 RJ. All rights reserved."
+            copyright = "© 2025-2026 RJ Studio. All rights reserved."
             vendor = "RJ"
             windows {
                 shortcut = true
