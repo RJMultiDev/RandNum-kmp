@@ -1,7 +1,8 @@
 package rj.randnum
 
 class JsPlatform: Platform {
-    override val name: String = "Web with Kotlin/JS"
+    override val name: String = "HTML/JavaScript"
 }
 
-actual fun getPlatform(): Platform = JsPlatform()
+actual val platform: Platform
+    get() = JsPlatform()

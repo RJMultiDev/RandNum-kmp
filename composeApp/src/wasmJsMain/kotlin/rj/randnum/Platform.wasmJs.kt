@@ -1,7 +1,8 @@
 package rj.randnum
 
 class WasmPlatform: Platform {
-    override val name: String = "Web with Kotlin/Wasm"
+    override val name: String = "HTML/WebAssembly"
 }
 
-actual fun getPlatform(): Platform = WasmPlatform()
+actual val platform: Platform
+    get() = WasmPlatform()
